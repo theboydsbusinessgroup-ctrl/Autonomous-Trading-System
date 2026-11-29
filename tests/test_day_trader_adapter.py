@@ -183,6 +183,10 @@ class OrdersTests(unittest.TestCase):
         doc["orders"][0].update({"stop_loss_stop_price": "358.32", "take_profit_limit_price": "370.04"})
         with self.assertRaises(DayTraderFormatError):
             intents_from_orders(doc)
+        for target in ("0", "-5"):
+            doc["orders"][0].update({"stop_loss_stop_price": "370.04", "take_profit_limit_price": target})
+            with self.subTest(target=target), self.assertRaises(DayTraderFormatError):
+                intents_from_orders(doc)
 
     def test_rejects_naive_or_missing_created_at(self):
         for created_at in ("2026-10-19T14:15:00", None, "yesterday"):

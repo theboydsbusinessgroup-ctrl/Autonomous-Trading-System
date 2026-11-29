@@ -180,6 +180,9 @@ def intents_from_orders(
 
         stop_price = _optional_decimal(order.get("stop_loss_stop_price"), f"{label} stop_loss_stop_price")
         take_profit = _optional_decimal(order.get("take_profit_limit_price"), f"{label} take_profit_limit_price")
+        # TradeIntent has no take-profit field, so its own price checks never see this one.
+        if take_profit is not None and take_profit <= 0:
+            raise DayTraderFormatError(f"{label}: take_profit_limit_price must be positive, got {take_profit}")
         has_legs = stop_price is not None or take_profit is not None
         # Upstream treats an order with no order_class but with legs as a bracket.
         is_bracket = order_class == "bracket" or (order_class == "" and has_legs)
