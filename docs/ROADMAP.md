@@ -1,5 +1,7 @@
 # ATS Implementation Roadmap
 
+> 2026-11-29: Day Trader Skill is vendored as a paper-only reference for Phases 2–7 (see `docs/integrations/DAY_TRADER_SKILL.md`). No checkbox below is ticked because of it: its pieces are upstream reference code, not the ATS implementations these items describe.
+
 ## Phase 0 — Foundation
 - [x] Repository created
 - [x] Architecture specification

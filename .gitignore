@@ -13,3 +13,5 @@ htmlcov/
 dist/
 build/
 *.egg-info/
+# day-trader-skill working files (plans, portfolio, broker state)
+/trader/

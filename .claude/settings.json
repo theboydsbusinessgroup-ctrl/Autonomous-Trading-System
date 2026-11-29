@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "ask": [
+      "mcp__alpaca__place_stock_order",
+      "mcp__alpaca__place_option_order",
+      "mcp__alpaca__place_crypto_order",
+      "mcp__alpaca__replace_order_by_id",
+      "mcp__alpaca__cancel_order_by_id",
+      "mcp__alpaca__close_position",
+      "mcp__alpaca__close_all_positions"
+    ]
+  }
+}
