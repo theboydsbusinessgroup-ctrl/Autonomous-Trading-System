@@ -7,10 +7,10 @@ from decimal import Decimal
 
 from ats.adapters.day_trader import (
     DayTraderFormatError,
-    decisions_from_risk_report,
     intents_from_orders,
     timemachine_audit_event,
     timemachine_summary,
+    verdicts_from_risk_report,
 )
 from ats.domain.enums import AssetClass, RiskDecisionStatus, Side, TradingMode
 
@@ -128,6 +128,62 @@ class OrdersTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(DayTraderFormatError):
                 intents_from_orders(doc)
 
+    def test_only_us_equity_tickers_pass(self):
+        for symbol in ("BTCUSD", "SPY1C450", "ETH-USD", "AAPL240119C00190000", "TOOLONG"):
+            doc = load_orders()
+            doc["orders"][0]["symbol"] = symbol
+            with self.subTest(symbol=symbol), self.assertRaises(DayTraderFormatError):
+                intents_from_orders(doc)
+        for symbol in ("BRK.B", "BF-B", "F", "googl"):
+            doc = load_orders()
+            doc["orders"][0]["symbol"] = symbol
+            with self.subTest(symbol=symbol):
+                self.assertEqual(intents_from_orders(doc)[0].instrument.symbol, symbol.upper())
+
+    def test_rejects_non_equity_asset_class_and_unknown_order_class(self):
+        for change in ({"asset_class": "crypto"}, {"asset_class": "us_option"}, {"order_class": "oco"},
+                       {"order_class": "trailing_stop"}, {"order_class": "oto"}, {"order_class": 5}):
+            doc = load_orders()
+            doc["orders"][0].update(change)
+            with self.subTest(change=change), self.assertRaises(DayTraderFormatError):
+                intents_from_orders(doc)
+        doc = load_orders()
+        doc["orders"][0]["asset_class"] = "us_equity"
+        self.assertEqual(len(intents_from_orders(doc)), 1)
+
+    def test_legs_without_order_class_are_treated_as_a_bracket(self):
+        doc = load_orders()
+        del doc["orders"][0]["order_class"]
+        self.assertEqual(intents_from_orders(doc)[0].stop_price, Decimal("358.32"))
+        del doc["orders"][0]["take_profit_limit_price"]
+        with self.assertRaises(DayTraderFormatError):
+            intents_from_orders(doc)
+
+    def test_simple_order_must_not_carry_legs(self):
+        doc = load_orders()
+        doc["orders"][0]["order_class"] = "simple"
+        with self.assertRaises(DayTraderFormatError):
+            intents_from_orders(doc)
+        for key in ("take_profit_limit_price", "stop_loss_stop_price"):
+            del doc["orders"][0][key]
+        intent = intents_from_orders(doc)[0]
+        self.assertIsNone(intent.stop_price)
+
+    def test_limit_price_must_sit_between_stop_and_target(self):
+        for limit in ("380.00", "358.32", "350.00", "370.04"):
+            doc = load_orders()
+            doc["orders"][0].update({"type": "limit", "limit_price": limit})
+            with self.subTest(limit=limit), self.assertRaises(DayTraderFormatError):
+                intents_from_orders(doc)
+
+    def test_short_bracket_needs_stop_above_target(self):
+        doc = load_orders()
+        doc["orders"][0].update({"side": "sell", "stop_loss_stop_price": "370.04", "take_profit_limit_price": "358.32"})
+        self.assertEqual(intents_from_orders(doc)[0].side, Side.SELL)
+        doc["orders"][0].update({"stop_loss_stop_price": "358.32", "take_profit_limit_price": "370.04"})
+        with self.assertRaises(DayTraderFormatError):
+            intents_from_orders(doc)
+
     def test_rejects_naive_or_missing_created_at(self):
         for created_at in ("2026-10-19T14:15:00", None, "yesterday"):
             doc = load_orders()
@@ -143,37 +199,50 @@ class OrdersTests(unittest.TestCase):
 
 
 class RiskReportTests(unittest.TestCase):
-    def test_pass_is_advisory_approval_for_checked_shares(self):
-        [verdict] = decisions_from_risk_report(risk_report())
+    def test_pass_records_checked_shares_without_approving(self):
+        [verdict] = verdicts_from_risk_report(risk_report())
         self.assertEqual(verdict.symbol, "TSLA")
         self.assertEqual(verdict.side, Side.BUY)
         self.assertEqual(verdict.fingerprint, "abc123")
-        self.assertEqual(verdict.decision.status, RiskDecisionStatus.APPROVED)
-        self.assertEqual(verdict.decision.approved_quantity, Decimal("8"))
-        self.assertIn("advisory", verdict.decision.reason)
+        self.assertTrue(verdict.passed)
+        self.assertEqual(verdict.checked_quantity, Decimal("8"))
+        self.assertIsNone(verdict.veto)
+        self.assertIn("only the ATS risk governor can approve", verdict.reason)
 
-    def test_block_is_rejected_with_reasons(self):
-        [verdict] = decisions_from_risk_report(
+    def test_block_is_a_veto_with_reasons(self):
+        [verdict] = verdicts_from_risk_report(
             risk_report(verdict="BLOCK", reasons=["loss at stop $60.00 is over your $50 max"]))
-        self.assertEqual(verdict.decision.status, RiskDecisionStatus.REJECTED)
-        self.assertEqual(verdict.decision.approved_quantity, Decimal("0"))
-        self.assertIn("$50 max", verdict.decision.reason)
+        self.assertFalse(verdict.passed)
+        self.assertEqual(verdict.veto.status, RiskDecisionStatus.REJECTED)
+        self.assertEqual(verdict.veto.approved_quantity, Decimal("0"))
+        self.assertFalse(verdict.veto.checks["ats_governor_approved"])
+        self.assertIn("$50 max", verdict.veto.reason)
 
-    def test_unknown_verdict_and_notional_pass_fail_closed(self):
+    def test_unknown_verdict_and_unreadable_quantity_fail_closed(self):
         for overrides in ({"verdict": "MAYBE"}, {"verdict": None}, {"amount": "$500.00"}, {"amount": None}):
-            [verdict] = decisions_from_risk_report(risk_report(**overrides))
+            [verdict] = verdicts_from_risk_report(risk_report(**overrides))
             with self.subTest(overrides=overrides):
-                self.assertEqual(verdict.decision.status, RiskDecisionStatus.REJECTED)
+                self.assertFalse(verdict.passed)
+                self.assertIsNotNone(verdict.veto)
+                self.assertEqual(verdict.veto.status, RiskDecisionStatus.REJECTED)
 
-    def test_rejects_non_paper_and_empty_reports(self):
+    def test_never_produces_an_approved_decision(self):
+        for overrides in ({}, {"verdict": "BLOCK"}, {"verdict": "MAYBE"}):
+            for verdict in verdicts_from_risk_report(risk_report(**overrides)):
+                with self.subTest(overrides=overrides):
+                    self.assertTrue(verdict.veto is None or verdict.veto.status == RiskDecisionStatus.REJECTED)
+
+    def test_rejects_non_paper_empty_and_non_equity_reports(self):
         report = risk_report()
         report["paper"] = False
         with self.assertRaises(DayTraderFormatError):
-            decisions_from_risk_report(report)
+            verdicts_from_risk_report(report)
         report = risk_report()
         report["results"] = []
         with self.assertRaises(DayTraderFormatError):
-            decisions_from_risk_report(report)
+            verdicts_from_risk_report(report)
+        with self.assertRaises(DayTraderFormatError):
+            verdicts_from_risk_report(risk_report(symbol="BTCUSD"))
 
 
 class TimeMachineTests(unittest.TestCase):

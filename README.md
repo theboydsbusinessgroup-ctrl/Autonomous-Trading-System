@@ -37,7 +37,7 @@ Architecture initialized. No live-order functionality is enabled.
 
 Implemented code is a domain-model foundation and optional telemetry adapter. The risk governor, data pipeline, backtester, broker, and paper trader described above are planned; the policy limits in `.env.example` are not enforced by a running system yet.
 
-2026-11-29: the Day Trader Skill pack (11 Claude skills, MIT) is vendored in `.claude/skills/` as a paper-only reference for scanning, entry/exit planning, sizing, advisory risk checks and Monte Carlo replays, with a fail-closed adapter into the domain models (`src/ats/adapters/day_trader.py`). It is BUILT, not CONNECTED: no broker, data host or scheduler is wired. See `docs/integrations/DAY_TRADER_SKILL.md`.
+2026-11-29: the Day Trader Skill pack (11 Claude skills, MIT) is vendored in `.claude/skills/` as a paper-only reference for scanning, entry/exit planning, sizing, veto-only risk checks and Monte Carlo replays, with a fail-closed adapter into the domain models (`src/ats/adapters/day_trader.py`). It is BUILT, not CONNECTED: no broker, data host or scheduler is wired. See `docs/integrations/DAY_TRADER_SKILL.md`.
 
 ## Local validation
 

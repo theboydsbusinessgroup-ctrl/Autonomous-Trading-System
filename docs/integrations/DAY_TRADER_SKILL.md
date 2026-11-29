@@ -29,14 +29,14 @@ Eleven Claude skills in `.claude/skills/trader-*`. Each runs a standard-library 
 `src/ats/adapters/day_trader.py` reads the JSON the skills write. It never imports or runs the skill scripts.
 
 - `intents_from_orders(orders_json)` turns trader-budget orders into `TradeIntent`s (US equity, whole shares).
-- `decisions_from_risk_report(risk_json)` turns trader-risk verdicts into **advisory** `RiskDecision`s. The ATS risk governor stays authoritative under docs/RISK_POLICY.md.
+- `verdicts_from_risk_report(risk_json)` reads trader-risk verdicts. Upstream can **veto** an order (a REJECTED `RiskDecision`) but never approve one. A PASS is recorded as `passed` plus the checked share count, for the audit trail and as an input to the ATS risk governor, which alone can approve under docs/RISK_POLICY.md.
 - `timemachine_summary(...)` and `timemachine_audit_event(...)` record a replay as a `BACKTEST` audit event.
 
-Fail-closed rules: documents must say `"paper": true`. Notional orders, fractional or non-positive share counts, unknown order types or verdicts, stops on the wrong side of the target, naive timestamps and malformed probabilities are all rejected.
+Fail-closed rules: orders and risk-report documents must say `"paper": true` (time-machine files are backtests and carry no paper field). Only US equity tickers pass, using upstream's ticker rule (BTCUSD, ETH-USD and option symbols are rejected), and any `asset_class` other than `us_equity` is rejected. Only simple and bracket orders are allowed. Also rejected: notional orders, fractional or non-positive share counts, unknown order types or verdicts, a stop on the wrong side of the target, a limit price outside the stop-to-target range, naive timestamps and malformed probabilities.
 
 ## Safety settings
 
-- `.claude/settings.json` makes every Alpaca order, replace, cancel and close tool ask first, even on paper.
+- `.claude/settings.json` blocks Alpaca's option, crypto and option-exercise tools outright, since ATS's first slice is equities only. Every stock order, replace, cancel and close tool asks first, even on paper.
 - No broker keys are stored in this repo. The broker skill keeps them in the MCP server's env vars, never in chat.
 - LIVE mode stays disabled. Live trading is RED tier in Jarvis-State and needs Eric's separate authorization.
 

@@ -9,9 +9,9 @@ Everything fails closed. A document that is not marked paper, an asset that is
 not a US equity, a notional (dollar-amount) order, or any field that does not
 parse raises DayTraderFormatError instead of producing a model.
 
-Upstream trader-risk verdicts are advisory. The ATS risk governor described in
-docs/RISK_POLICY.md stays authoritative once it exists; until then nothing here
-authorizes execution.
+Upstream trader-risk verdicts can veto an order but never approve one. Only
+the ATS risk governor described in docs/RISK_POLICY.md can approve; until it
+exists nothing here authorizes execution.
 """
 
 from __future__ import annotations
@@ -28,7 +28,11 @@ from ats.domain.enums import AssetClass, RiskDecisionStatus, Side, TradingMode
 from ats.domain.models import AuditEvent, Instrument, RiskDecision, TradeIntent
 
 STRATEGY_PREFIX = "day-trader-skill"
-_SYMBOL = re.compile(r"[A-Z][A-Z0-9.\-]{0,9}")
+# Same ticker rule as upstream trader-risk/check.py: 1-5 letters, optional
+# one- or two-letter class suffix (BRK.B, BF-B). Crypto pairs and option
+# symbols (BTCUSD, SPY1C450) do not match.
+_SYMBOL = re.compile(r"[A-Z]{1,5}(?:[.\-][A-Z]{1,2})?")
+_ORDER_CLASSES = ("", "simple", "bracket")
 _SHARES = re.compile(r"\s*(\d+)\s+shares?\s*")
 # Each probability is rounded to 4 places upstream, so three of them can sum
 # to 1 +/- 0.00015. Anything further off means the document is not what it says.
@@ -154,6 +158,16 @@ def intents_from_orders(
         if quantity <= 0 or quantity != quantity.to_integral_value():
             raise DayTraderFormatError(f"{label}: qty must be a positive whole number of shares, got {quantity}")
 
+        asset_class = order.get("asset_class")
+        if asset_class not in (None, "us_equity"):
+            raise DayTraderFormatError(f"{label}: asset_class must be 'us_equity', got {asset_class!r}")
+        order_class_raw = order.get("order_class")
+        if order_class_raw is not None and not isinstance(order_class_raw, str):
+            raise DayTraderFormatError(f"{label}: order_class must be text, got {order_class_raw!r}")
+        order_class = (order_class_raw or "").strip().lower()
+        if order_class not in _ORDER_CLASSES:
+            raise DayTraderFormatError(f"{label}: order_class must be simple or bracket, got {order_class_raw!r}")
+
         side = _side(order.get("side"))
         order_type = order.get("type")
         if order_type not in ("market", "limit"):
@@ -166,13 +180,21 @@ def intents_from_orders(
 
         stop_price = _optional_decimal(order.get("stop_loss_stop_price"), f"{label} stop_loss_stop_price")
         take_profit = _optional_decimal(order.get("take_profit_limit_price"), f"{label} take_profit_limit_price")
-        if order.get("order_class") == "bracket" and (stop_price is None or take_profit is None):
+        has_legs = stop_price is not None or take_profit is not None
+        # Upstream treats an order with no order_class but with legs as a bracket.
+        is_bracket = order_class == "bracket" or (order_class == "" and has_legs)
+        if order_class == "simple" and has_legs:
+            raise DayTraderFormatError(f"{label}: simple order must not carry stop or take-profit legs")
+        if is_bracket and (stop_price is None or take_profit is None):
             raise DayTraderFormatError(f"{label}: bracket order needs both a stop and a take-profit")
-        if stop_price is not None and take_profit is not None:
-            long_ok = side == Side.BUY and stop_price < take_profit
-            short_ok = side == Side.SELL and stop_price > take_profit
-            if not (long_ok or short_ok):
+        if is_bracket:
+            low, high = (stop_price, take_profit) if side == Side.BUY else (take_profit, stop_price)
+            if not low < high:
                 raise DayTraderFormatError(f"{label}: stop {stop_price} and take-profit {take_profit} are on the wrong sides")
+            if limit_price is not None and not low < limit_price < high:
+                raise DayTraderFormatError(
+                    f"{label}: limit {limit_price} must sit between the stop {stop_price} and take-profit {take_profit}"
+                )
 
         plan = order.get("plan") if isinstance(order.get("plan"), Mapping) else {}
         setup = plan.get("setup") if isinstance(plan.get("setup"), str) and plan.get("setup") else "unknown"
@@ -202,20 +224,30 @@ def intents_from_orders(
 
 @dataclass(frozen=True)
 class UpstreamVerdict:
-    """One trader-risk result, mapped onto an ATS RiskDecision (advisory)."""
+    """One trader-risk result. Upstream can veto an order but never approve one.
+
+    ``passed`` and ``checked_quantity`` record what trader-risk said, for the
+    audit trail and as an input to the ATS risk governor. ``veto`` is a
+    REJECTED RiskDecision whenever trader-risk blocked the order or its result
+    could not be read; it is None when trader-risk passed it. There is no
+    APPROVED decision here on purpose: approval belongs to the ATS governor.
+    """
 
     index: int
     symbol: str
     side: Side
     fingerprint: str | None
-    decision: RiskDecision
+    passed: bool
+    checked_quantity: Decimal | None
+    reason: str
+    veto: RiskDecision | None
 
 
-def decisions_from_risk_report(report: Any) -> list[UpstreamVerdict]:
-    """Turn a trader-risk risk.json document into advisory RiskDecisions.
+def verdicts_from_risk_report(report: Any) -> list[UpstreamVerdict]:
+    """Read a trader-risk risk.json document into UpstreamVerdicts.
 
-    PASS becomes APPROVED for the share count trader-risk checked. BLOCK, an
-    unknown verdict, or a quantity that cannot be read becomes REJECTED.
+    PASS with a whole share count gives passed=True and no veto. BLOCK, an
+    unknown verdict, or a PASS whose quantity cannot be read gives a veto.
     """
     doc = _mapping(report, "risk report")
     _require_paper(doc, "risk report")
@@ -236,39 +268,40 @@ def decisions_from_risk_report(report: Any) -> list[UpstreamVerdict]:
         amount = result.get("amount")
         match = _SHARES.fullmatch(amount) if isinstance(amount, str) else None
         quantity = Decimal(match.group(1)) if match else None
+        whole_shares = quantity is not None and quantity > 0
         checks = {
             "paper": True,
             "upstream_pass": upstream == "PASS",
-            "whole_shares": quantity is not None and quantity > 0,
+            "whole_shares": whole_shares,
+            "ats_governor_approved": False,
         }
 
-        if upstream == "PASS" and checks["whole_shares"]:
-            decision = RiskDecision(
-                status=RiskDecisionStatus.APPROVED,
-                reason="trader-risk PASS (advisory; the ATS risk governor is authoritative)",
-                approved_quantity=quantity,
-                checks=checks,
-            )
+        if upstream == "PASS" and whole_shares:
+            passed = True
+            reason = "trader-risk PASS (advisory; only the ATS risk governor can approve)"
         elif upstream == "PASS":
-            decision = RiskDecision(
-                status=RiskDecisionStatus.REJECTED,
-                reason=f"trader-risk PASS but amount {amount!r} is not a whole share count",
-                checks=checks,
-            )
+            passed = False
+            reason = f"trader-risk PASS but amount {amount!r} is not a whole share count"
         elif upstream == "BLOCK":
-            detail = "; ".join(str(r) for r in reasons) or "no reason given"
-            decision = RiskDecision(
-                status=RiskDecisionStatus.REJECTED,
-                reason=f"trader-risk BLOCK: {detail}",
-                checks=checks,
-            )
+            passed = False
+            reason = "trader-risk BLOCK: " + ("; ".join(str(r) for r in reasons) or "no reason given")
         else:
-            decision = RiskDecision(
-                status=RiskDecisionStatus.REJECTED,
-                reason=f"unknown trader-risk verdict {upstream!r}",
-                checks=checks,
+            passed = False
+            reason = f"unknown trader-risk verdict {upstream!r}"
+
+        veto = None if passed else RiskDecision(status=RiskDecisionStatus.REJECTED, reason=reason, checks=checks)
+        verdicts.append(
+            UpstreamVerdict(
+                index=index,
+                symbol=symbol,
+                side=side,
+                fingerprint=fingerprint,
+                passed=passed,
+                checked_quantity=quantity if whole_shares else None,
+                reason=reason,
+                veto=veto,
             )
-        verdicts.append(UpstreamVerdict(index, symbol, side, fingerprint, decision))
+        )
     return verdicts
 
 
