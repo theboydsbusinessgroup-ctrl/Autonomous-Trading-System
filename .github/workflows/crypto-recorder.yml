@@ -1,0 +1,46 @@
+name: Crypto recorder (read-only)
+# Records every pumpfun graduation as it happens and, a day or more later,
+# fetches its 5-minute candles. This is the unbiased sample the crypto desk
+# backtest needs. Read-only public data; never trades. Free on public repos.
+on:
+  schedule:
+    - cron: "7 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: crypto-recorder
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e . websockets
+      - name: Load recorder data
+        run: |
+          git fetch origin recorder-data || true
+          if git rev-parse --verify origin/recorder-data >/dev/null 2>&1; then
+            git worktree add /tmp/rec origin/recorder-data
+            mkdir -p data && cp -r /tmp/rec/recorder data/ 2>/dev/null || true
+          fi
+      - name: Backfill candles for coins aged 26-80h
+        run: python -m ats.crypto.recorder backfill --max 60
+      - name: Listen for graduations
+        run: python -m ats.crypto.recorder listen --minutes 320
+      - name: Save to recorder-data branch
+        run: |
+          git config user.name "ats-recorder"
+          git config user.email "ats-recorder@users.noreply.github.com"
+          rm -rf /tmp/out && mkdir -p /tmp/out
+          cp -r data/recorder /tmp/out/
+          git checkout --orphan rd-tmp
+          git rm -rf -q . || true
+          cp -r /tmp/out/recorder .
+          git add recorder
+          git commit -q -m "recorder: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f origin rd-tmp:recorder-data
