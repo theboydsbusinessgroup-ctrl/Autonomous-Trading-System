@@ -83,7 +83,7 @@
 ## Phase 10 — Expansion
 - [ ] Options engine
 - [ ] Futures engine
-- [ ] Crypto engine
+- [ ] Crypto engine (paper-only meme desk + recorder started 2026-12-02, `docs/crypto/`)
 - [ ] Additional brokers
 - [ ] Advanced statistical/ML models
 - [ ] Adaptive strategy allocation

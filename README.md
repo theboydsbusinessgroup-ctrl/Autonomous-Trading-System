@@ -39,6 +39,8 @@ Implemented code is a domain-model foundation and optional telemetry adapter. Th
 
 2026-11-29: the Day Trader Skill pack (11 Claude skills, MIT) is vendored in `.claude/skills/` as a paper-only reference for scanning, entry/exit planning, sizing, veto-only risk checks and Monte Carlo replays, with a fail-closed adapter into the domain models (`src/ats/adapters/day_trader.py`). It is BUILT, not CONNECTED: no broker, data host or scheduler is wired. See `docs/integrations/DAY_TRADER_SKILL.md`.
 
+2026-12-02: paper-only Solana crypto desk in `src/ats/crypto/` (regime filter, rug audit, risk governor, exits, cost-aware replay with a random baseline) plus a free GitHub Actions recorder for an unbiased sample. First replay: no edge proven; stays PAPER. See `docs/crypto/CRYPTO_DESK.md` and `docs/crypto/BACKTEST_2026-12-02.md`.
+
 ## Local validation
 
 Python 3.12+ is required. The domain regression tests use only the standard library:
