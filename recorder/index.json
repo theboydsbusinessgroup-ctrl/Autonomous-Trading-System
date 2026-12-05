@@ -1,0 +1,422 @@
+[
+ {
+  "mint": "5imbXstDfcUq93rESLovqwTzL6zq2bS8Au7oGrjMHFpq",
+  "pool": null,
+  "name": null,
+  "created_at": "2026-12-03T19:31:04+00:00",
+  "status": "no pool"
+ },
+ {
+  "mint": "9wumSJsvEi9DbiWF7uUDQymnssWNHx9QdLmiKJeipump",
+  "pool": "FMbbwaEtHP2raGz8nSYznnc587JWdqkn951JzcSWSY9T",
+  "name": "GOTF",
+  "created_at": "2026-12-03T19:31:43+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "GRcH6DRE2KcQHKB9Xuz7rGtQjK35uwxRcyiffF6dpump",
+  "pool": "CPGBmDQiduu5CgtmTUncq3KF7S5Y3pgh6YufrzQ5gmB9",
+  "name": "$CCOW",
+  "created_at": "2026-12-03T19:31:43+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "AjKnq2z8Sv8YPYLLCwPw91amQa3fbtZBQwFgpE6Mpump",
+  "pool": "67EhYQVZSWuaiTbmf6PzVwzaq9DVu9eZsEF3rWQXDcQE",
+  "name": "Coupe",
+  "created_at": "2026-12-03T19:31:58+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "2s8Yie3DZgeH568DH8MHmN3Uo99UfzJ5GYpqdqpmpump",
+  "pool": "2WNADhPQNFjyo8G2fTBKutn7VMK4vmcRe557nJKXdkCR",
+  "name": "ACR",
+  "created_at": "2026-12-03T19:34:13+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "F2DGmBK9LjENLgKL5G8ChyzqF9z6X6ZRQWVeKebbpump",
+  "pool": "2i9BuxShvfbLjjfPjjHYwHhzb2uSqKmXmbpop3mEz3fY",
+  "name": "BUFFVAULT",
+  "created_at": "2026-12-03T19:35:51+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
+  "pool": null,
+  "name": null,
+  "created_at": "2026-12-03T19:35:52+00:00",
+  "status": "no pool"
+ },
+ {
+  "mint": "9wumSJsvEi9DbiWF7uUDQymnssWNHx9QdLmiKJeipump",
+  "pool": "FMbbwaEtHP2raGz8nSYznnc587JWdqkn951JzcSWSY9T",
+  "name": "GOTF",
+  "created_at": "2026-12-03T19:36:53+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "FsCZ23Kf1MQaDtdacL4JQf7RqMxyfD8SyYox11dYpump",
+  "pool": "DH5pqsKbiVQXSQfT3bgrTFZWL9yHakCK8ie6iDPxV8V7",
+  "name": "DOOYET",
+  "created_at": "2026-12-03T19:37:37+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "32UmEQYzCUS9w2KuXPJDdkfY7U3a91nsjXJNzeFddMvb",
+  "pool": null,
+  "name": null,
+  "created_at": "2026-12-03T19:38:04+00:00",
+  "status": "no pool"
+ },
+ {
+  "mint": "43sxuSFmr2q5Jbc59vEAb8ygcw28wKmqaFsvaE9Xpump",
+  "pool": "9HjkeP89d3oRSUjHerSF49LzsNkKXKAE5Eo4mECFMwxm",
+  "name": "ISFO",
+  "created_at": "2026-12-03T19:39:26+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "NDmv3NikXk2kbdBACezpDAwfrZJ5p9Vs2doDVcipump",
+  "pool": "Cp78dUNQYrpLFoK23JKoaoWRbYKysYUADXTczpWmf2Z3",
+  "name": "QRL",
+  "created_at": "2026-12-03T19:40:24+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+  "pool": null,
+  "name": null,
+  "created_at": "2026-12-03T19:40:43+00:00",
+  "status": "no pool"
+ },
+ {
+  "mint": "5tMKb4Pzd7QZp9pTasuH1xzQehrJgdgBuDB6U623pump",
+  "pool": "DXiYckhUicm64ikBG25PDngFmfGniG8qHaSuHVLPa9yR",
+  "name": "Rockstar",
+  "created_at": "2026-12-03T19:40:57+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "3y6fPE5jWGbEo6GumixWL1MEZjSXmvzz8R6jnp3Cpump",
+  "pool": "F4cSz16rHMt8kZssadB2Mnpd3ibqP6ig5ai41V4SCpoM",
+  "name": "AI",
+  "created_at": "2026-12-03T19:41:08+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "F3fkWVyYKZ8LZwH3dhoLS1JkHJ5NtoZz7p2z13M4pump",
+  "pool": "7SaoScVKZjF9mbQB2X9NnF2aKCR299LazXGvHthK3WVT",
+  "name": "DOOB",
+  "created_at": "2026-12-03T19:42:29+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "9Sw1xYmPyV4E1auxKdNivLVwETux8GEatphGUXUqpump",
+  "pool": "EtSa84Tz4Lqhy3eDoXLbaBGYyFKWBEByWNCZuVJzNnFH",
+  "name": "PAIEBU",
+  "created_at": "2026-12-03T19:42:53+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "8NqEUSAFmS17imxhot5L4Hrj6qYBJHwxk7JVjzTkpump",
+  "pool": "CDMfjWjoZjLVN23fw2MdvQnQS3L6HwpsoY4Jzd4nYX1y",
+  "name": "INU",
+  "created_at": "2026-12-03T19:45:11+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "AFZ8nS744vgTPtsS37qTCipu9Dh2oGfrTrFZeJmcpump",
+  "pool": "2Wu9VxzMybjHP1JZ9sL1sHpM5g5nQGAxdEpt45KjZ4DE",
+  "name": "HAMSTER",
+  "created_at": "2026-12-03T19:46:11+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "FceadTYY4Vtv2PiJXLKkjZJ7Tde8VPmPkZp259Z2pump",
+  "pool": "3SRrLYtUqcDVAWSege9yLcr3SWpDqmNC6HLfpkU4Bjaf",
+  "name": "NiggaKirk",
+  "created_at": "2026-12-03T19:47:56+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "2mBuztHj6ecRRAbTj3WFu63vHsQqwzPnbZfe7Pjbpump",
+  "pool": "GwkQcdrahrzNGNUZ6cQaUG926b14eWU7A4oBRWJZijEK",
+  "name": "LIFE",
+  "created_at": "2026-12-03T19:49:02+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "5iF1T2EQPwC7xyCuYZp2LnRnMtLP2qXxXTPE56cKpump",
+  "pool": null,
+  "name": null,
+  "created_at": "2026-12-03T19:50:13+00:00",
+  "status": "no pool"
+ },
+ {
+  "mint": "4dGYookyWBWLVKhW2bHiN32iQaqEaPm3F8k34rNRpump",
+  "pool": "FSMiMA1gsyizgK7HTBrQoPSv2R4veKauGtXEWeMCAK3P",
+  "name": "DOOM",
+  "created_at": "2026-12-03T19:50:58+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "8vwpgHkEXpAcHLq5HDPBbfeaaqzht6xh9epCUfF1pump",
+  "pool": "Bd3bFKJgFGFbLq4ZCvqPzNqmNbfh8dH55QBVdXZqj5Tr",
+  "name": "BLUC",
+  "created_at": "2026-12-03T19:52:27+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "1NJMqVM4PadjuzYmeB7zV7q7DV8oB3ExaQCd9x6KsLz",
+  "pool": null,
+  "name": null,
+  "created_at": "2026-12-03T19:53:37+00:00",
+  "status": "no pool"
+ },
+ {
+  "mint": "H1qWmSMDqofH4gJ3qxVtK4cLugwe3xpbpt8ji7BWpump",
+  "pool": "2k65NnCrwbKKKfm9LzyJeiR4VA3Y2PvFLRZcnZekTk4w",
+  "name": "JH-Hearing",
+  "created_at": "2026-12-03T19:55:41+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "9X9Vys1ZjvGy7FN5kHC1DUgvXsuz97uxSvcP8Z8npump",
+  "pool": "EWaNBBjv76eh1vVSAZDymeaQy5qbBQ618e27FCpR445H",
+  "name": "USOI",
+  "created_at": "2026-12-03T19:55:52+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "4cvxh9kJkRKArdtBojFUpQK1gzS5DTp37xVYkxwGpump",
+  "pool": null,
+  "name": null,
+  "created_at": "2026-12-03T19:57:03+00:00",
+  "status": "no pool"
+ },
+ {
+  "mint": "JCscMqwCukmY7qWg8Ssu5dUjfu2Lg2q6wXsrZqfpump",
+  "pool": null,
+  "name": null,
+  "created_at": "2026-12-03T19:57:57+00:00",
+  "status": "no pool"
+ },
+ {
+  "mint": "2yHJek5ujnVZqNFaCQBSkEBZMDYUwNe5p6idFzi9oy6B",
+  "pool": "ALH2AQHikEJvqfRTZdThoAW2ZD7RStY5RQFRpf1uhY8E",
+  "name": "FORTNIFY",
+  "created_at": "2026-12-03T19:58:59+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "4AzKZF4phn7wRz3FiFxswmcup1FydtFEj2BFnU1qpump",
+  "pool": "87fY8fivAjUezeYHx4xwrBdmdeWFyEh574DbZQFnAerK",
+  "name": "QRL",
+  "created_at": "2026-12-03T19:59:43+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "EvgydL5asp4m6sUkjqWETGikZ5nRMoQfoKHKBXsxNZ4c",
+  "pool": "4sZRBzowhBpQD1xRfj8PY7WeU6W9px5FTCmE2Kzszigo",
+  "name": "FORTNITE",
+  "created_at": "2026-12-03T20:00:10+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "8iHu5v9VsFg7TJNEBhs57MGFZhBK2TJ941vSrkzFpump",
+  "pool": "Co24qZ6vWHsd4DA4REeBYpZ26ihwUug8rQFq7V3Paxdn",
+  "name": "QC",
+  "created_at": "2026-12-03T20:01:42+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "3DFtoMF37MHsZZQyhF7SbTsJQBGVa1KqJFiD22aKpump",
+  "pool": "HZxvkNxrTfLfQSbs5KnU461n6dNZdZdfAEcZsYPGUrm9",
+  "name": "DECINTERN",
+  "created_at": "2026-12-03T20:02:35+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "4KTFTh8BemrNqp9gytex9RnbFQ4gkW2KV5AguRNppump",
+  "pool": "B1ourG6dW99SU2xENnW6dtjGfdsoQ9SFVFLJN9crGFNV",
+  "name": "ACR",
+  "created_at": "2026-12-03T20:03:06+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "ExQFwn2D1VLf8BNNwL49sBGkvtWPCiF3PV4crhTEpump",
+  "pool": "4ro19pz5dZGEYbU1VPKnsnDoLpry9tTqHE2KjW6YXKsr",
+  "name": "SE",
+  "created_at": "2026-12-03T20:04:22+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "7tCru219tb1gFKGXZ197UaBD5CguD7Jdi2L7BZi4pump",
+  "pool": "FBaQLwykHV9LX2R5VzXfptnV3jsgUmbNH9jkkqu1Wy9d",
+  "name": "SEYONG",
+  "created_at": "2026-12-03T20:04:27+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "H197eoPCeJxx5NGwBuQTgxpExPJvHWaLJbECUtmepump",
+  "pool": "AuR2DU8fW5H44PYFFB9KhCAncVpFVbvWBihqYAKT9htg",
+  "name": "SEYONG",
+  "created_at": "2026-12-03T20:04:40+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "Cr1cmhTbec69d626p6fkcDpyMJvz3LvpkfYqAtipump",
+  "pool": null,
+  "name": null,
+  "created_at": "2026-12-03T20:05:01+00:00",
+  "status": "no pool"
+ },
+ {
+  "mint": "6YBfcfJTwRHd6nB3PCrMYjngDVE2ae7Wcc1UMQdipump",
+  "pool": "56qn8mRqbvQYMJF2ZKq3X31Y4sEXxnLZZNAPqgioyDUG",
+  "name": "SEYONG",
+  "created_at": "2026-12-03T20:05:11+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "26fDZo9NKZ7Vmh8HKF8tJPwQz4NeUBezMhXgaMAgJavZ",
+  "pool": "D9VAQdQ4p1PXaXvRP6zTRubcotS2SywPdDPFzP3XsePJ",
+  "name": "SEYONGPARK",
+  "created_at": "2026-12-03T20:05:11+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "9AQY9ydzQwvPfU1LSTXNFaTbgcVZmPYkWPtmxeydpump",
+  "pool": "CgtU6DDS5GQ3TrpEXQyhNGcKNH6xPFgnJoYT9S37wnSi",
+  "name": "SEYONG",
+  "created_at": "2026-12-03T20:05:16+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "WBdBk8hRBcDSSgyvmiwi4F1aSJCdgoCnCcX7ikypump",
+  "pool": "DKsGD89mu7KMQcZ94xQJUsGrM1gtNfcqJ34pH4tqEvUG",
+  "name": "Haaland",
+  "created_at": "2026-12-03T20:05:25+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "9QkYgw6Zr8xVQ5YZa8t6RaPwP2rbdSMF9FS6LCcQpump",
+  "pool": "9hhuXoX8j7RSnxgM29k7NDNZ3KBveSKwNHZ1PuYk17cW",
+  "name": "SEYONG",
+  "created_at": "2026-12-03T20:06:28+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "2RRnNiMp6KDDDvzScyKDdCzHd49biDLdtNS3YeAXpump",
+  "pool": "HhwDUnpcRPWmaXsfeTFUqwmVnBtXQmrvWrSEAnPbMha3",
+  "name": "SEYONG",
+  "created_at": "2026-12-03T20:06:35+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "3oLSMB3BAUecMniSWEVphUAkyccbJJEnHGjaSUEwpump",
+  "pool": "BxdCfM4RQ6umM39UXrNKoNjHcTkva9Yz7pm69snHcE7g",
+  "name": "Danu",
+  "created_at": "2026-12-03T20:07:07+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "Dr2bPXDxUHR6wYtYjEypsd37Nf45eHrFuwdePPBjpump",
+  "pool": "9d3SXDc2NXEoFLozFjNLLjJkcXPtNUuGsfNYknQykD9n",
+  "name": "SEYONG",
+  "created_at": "2026-12-03T20:08:09+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "3m5SYGf4GyDmcfTfA4mX12x71Xv2XpgXZUE5TwuRpump",
+  "pool": "MsRUvVJwSHtAFqdJvrEVJxrnHjLDtosQ7xyDdc6KtAk",
+  "name": "mmrich",
+  "created_at": "2026-12-03T20:08:16+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "oE6mD1yikooh7gffS5XhDkyP1h9C5jidTLSrv74pump",
+  "pool": "GWaRVFM5DqZaVHpxnXjgeZQ37Exy7gK8zuAsSQGtg3yc",
+  "name": "$lootcat",
+  "created_at": "2026-12-03T20:08:33+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "Hb5fJD4nSXfBiqjS1bLKBPeMTMCnp8MPYtXwsKLcpump",
+  "pool": null,
+  "name": null,
+  "created_at": "2026-12-03T20:11:02+00:00",
+  "status": "no pool"
+ },
+ {
+  "mint": "9D45aLoVt6eVoRq7119kKp28Msg7AQh8E7T7VRZJpump",
+  "pool": "HcnmUwDt3bFLAQSyBbkaw7rN72KGH1pd6UnjxYjGiqjN",
+  "name": "QEPE",
+  "created_at": "2026-12-03T20:12:33+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "BVfpsZ28QywuyP1sfiJn94YKHuZjn5weeSEuETVQpump",
+  "pool": null,
+  "name": null,
+  "created_at": "2026-12-03T20:12:45+00:00",
+  "status": "no pool"
+ },
+ {
+  "mint": "DPRaQHfAWM6qQ582VF8LF4HZzEd2N7tP9JMXQE9hpump",
+  "pool": "CE3PtL6mGgXsrnqiNNkpEXFY2gPXeSjaP7HjozjDBXr2",
+  "name": "SEYONG",
+  "created_at": "2026-12-03T20:14:18+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "9Hg313DjnMBxCVvdVFFhs61HogfqrwziDMJEFwwdpump",
+  "pool": null,
+  "name": null,
+  "created_at": "2026-12-03T20:15:53+00:00",
+  "status": "no pool"
+ },
+ {
+  "mint": "HmxRTBiLhk88skCn7BedHT3ntFArvRrEfau2i6Xxpump",
+  "pool": "5GQWkYbLKJnKEQUk9RUcsY6CRhPCMs9WurbyzPigTTPv",
+  "name": "NOTHINGBURGER",
+  "created_at": "2026-12-03T20:16:39+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "F8NCMc3HxCu3kfKCA73n3R9tRnuFTNYxnZtZuTXdpump",
+  "pool": "HMqPbYC9bodJN2rGDuL7qSSfMBnwpxzK31GKjf24DPcP",
+  "name": "ABR",
+  "created_at": "2026-12-03T20:16:58+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "AbrEaYAgQ5RLL6U3ZXiaKQR41GdwkdyNwokHQYg6pump",
+  "pool": "5APPykAAHda4ZNeumzuWWo3fKCZqU6YBYy8KSu4B4HdC",
+  "name": "PRUNCE",
+  "created_at": "2026-12-03T20:18:03+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "FgbXm7ipUvTGbWaMFFWumeHNxGv1fQZDcZqGFCFPpump",
+  "pool": "E8iEGiwB9RtFrjNJzTJ8jpEa5QAk2dsyEz1YxPjSenHo",
+  "name": "STENKS",
+  "created_at": "2026-12-03T20:21:57+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "Hqvn717SjNvrn76t4zWrVDJj28rmt2GkaVpY9gXTpump",
+  "pool": "69X8QcjZWQTUYmJ2vvfE5rahH39qLhjNuQYT4K7kFcg1",
+  "name": "2FA",
+  "created_at": "2026-12-03T20:24:09+00:00",
+  "status": "ok"
+ },
+ {
+  "mint": "148WULbiLkgMj5Jufs6FhN47x2APMRwzPE86aiZkpump",
+  "pool": "GM9bmovRWTHxFqqFocsu8LHAHdNhf3qseAowfb5oEPbK",
+  "name": "JH-Hearing",
+  "created_at": "2026-12-03T20:25:31+00:00",
+  "status": "ok"
+ }
+]
